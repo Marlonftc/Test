@@ -1,7 +1,14 @@
-output "instance_id" {
-  value = aws_instance.app.id
+output "vpc_id" {
+  description = "VPC ID"
+  value       = aws_vpc.taskmaster_vpc.id
 }
 
-output "public_ip" {
-  value = aws_instance.app.public_ip
+output "public_subnet_ids" {
+  description = "Public subnet IDs"
+  value       = aws_subnet.public_subnets[*].id
+}
+
+output "alb_dns_name" {
+  description = "Application Load Balancer DNS name"
+  value       = aws_lb.app_alb.dns_name
 }
