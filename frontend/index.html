@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskMaster</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    input {
+      padding: 10px;
+      margin: 6px 0;
+      width: 100%;
+    }
+    button {
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .small {
+      color: #666;
+      font-size: 12px;
+    }
+    .ok {
+      color: green;
+    }
+    .error {
+      color: #c00;
+    }
+    ul {
+      padding-left: 18px;
+    }
+    li {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TaskMaster</h1>
+  <p class="small">Frontend (HTML + JS) → Backend (Node.js API) → Database (MongoDB)</p>
+
+  <div class="card">
+    <h2>Test Backend</h2>
+    <button id="btnHealth">Test /health endpoint</button>
+    <p id="healthResult" class="small"></p>
+  </div>
+
+  <div class="card">
+    <h2>Create User</h2>
+    <form id="userForm">
+      <div class="row">
+        <div>
+          <label>First Names</label>
+          <input id="firstNames" placeholder="e.g. Marlon Fernando" required />
+        </div>
+        <div>
+          <label>Last Names</label>
+          <input id="lastNames" placeholder="e.g. Tituana Castillo" required />
+        </div>
+      </div>
+      <button type="submit">Save to MongoDB</button>
+      <p id="saveResult" class="small"></p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Stored Users</h2>
+    <button id="btnLoad">Load Users</button>
+    <ul id="userList"></ul>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
